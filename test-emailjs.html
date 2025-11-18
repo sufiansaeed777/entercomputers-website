@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test EmailJS Configuration</title>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+    <h1>Test EmailJS Configuration</h1>
+    <p>Open browser console (F12) to see debug information</p>
+    
+    <form id="testForm">
+        <input type="text" id="name" placeholder="Your Name" required><br><br>
+        <input type="email" id="email" placeholder="Your Email" required><br><br>
+        <textarea id="message" placeholder="Test Message" required></textarea><br><br>
+        <button type="submit">Send Test Email</button>
+    </form>
+    
+    <div id="result"></div>
+
+    <script>
+        // Initialize EmailJS
+        const PUBLIC_KEY = "-hUqkKo1uy3dmBlgH";
+        emailjs.init(PUBLIC_KEY);
+        console.log("EmailJS initialized with key:", PUBLIC_KEY);
+
+        document.getElementById('testForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '<p>Sending...</p>';
+            
+            const templateParams = {
+                user_name: document.getElementById('name').value,
+                user_email: document.getElementById('email').value,
+                message: document.getElementById('message').value,
+                to_email: "info@enter-computers.co.uk"
+            };
+            
+            console.log("Sending with params:", templateParams);
+            
+            emailjs.send('service_umzklmw', 'template_3j36wvt', templateParams)
+                .then(function(response) {
+                    console.log('SUCCESS!', response.status, response.text);
+                    resultDiv.innerHTML = '<p style="color: green;">Email sent successfully! Check console for details.</p>';
+                }, function(error) {
+                    console.error('FAILED...', error);
+                    resultDiv.innerHTML = '<p style="color: red;">Failed to send email. Check console for error details.</p>';
+                });
+        });
+    </script>
+</body>
+</html>
